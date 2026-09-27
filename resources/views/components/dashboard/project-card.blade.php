@@ -224,11 +224,11 @@
                         <p class="text-amber-800 text-sm font-medium leading-relaxed">
                             Proyek yang ditutup tidak akan menerima tawaran baru lagi.
                             @if(!$project->is_expired)
-                                <span class="block mt-2 pt-2 border-t border-amber-200 border-dashed">
-                                    <span class="font-bold">Info Penting:</span> Karena proyek masih dalam masa pendaftaran, penutupan tidak akan terjadi seketika, melainkan dijadwalkan efektif pada <strong>{{ now()->addWeekday()->endOfDay()->translatedFormat('d F Y, 23:59') }}</strong>.
+                                <span class="block mt-2">
+                                    Proyek ini masih dalam masa pendaftaran, sehingga akan ditutup secara efektif H+1 hari kerja sejak penutupan dilakukan. Akses pengeditan akan ditutup selama masa tunggu. Tindakan ini bersifat permanen. Jadwal efektif penutupan: <strong>{{ now()->addWeekday()->endOfDay()->translatedFormat('d F Y, 23:59') }}</strong>.
                                 </span>
                             @else
-                                <span class="block mt-2 pt-2 border-t border-amber-200 border-dashed">
+                                <span class="block mt-2">
                                     Tindakan ini akan <strong>menutup proyek secara permanen</strong>.
                                 </span>
                             @endif
