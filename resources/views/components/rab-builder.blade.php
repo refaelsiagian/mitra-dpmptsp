@@ -21,7 +21,7 @@
     
     <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
         <div class="min-w-0">
-            <label class="block text-sm font-bold text-slate-700 mb-1">Rencana Anggaran Biaya (RAB)</label>
+            <label class="block text-sm font-bold text-slate-700 mb-1">Rencana Anggaran Biaya (RAB) <x-badge-editable /></label>
             <p class="text-xs text-slate-500">Buat rincian anggaran biaya proyek Anda di sini. Total otomatis dihitung.</p>
         </div>
         <div class="flex items-center gap-2 w-full min-[480px]:w-auto ml-auto">

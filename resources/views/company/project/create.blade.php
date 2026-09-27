@@ -73,7 +73,7 @@
             </p>
         </div>
 
-        <form action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data" class="p-6 md:p-8 space-y-8" @submit="validate">
+        <form id="project-form" action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data" class="p-6 md:p-8 space-y-8" @submit="validate">
             @csrf
 
             <!-- Type Selection -->
@@ -113,7 +113,7 @@
                 </div>
 
                 <div x-data="{ imageUrl: null }">
-                    <label class="block text-sm font-bold text-slate-700 mb-2">Banner / Foto Proyek (Opsional)</label>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">Banner / Foto Proyek (Opsional) <x-badge-editable /></label>
                     <template x-if="imageUrl">
                         <div class="mb-4">
                             <img :src="imageUrl" alt="Preview Banner Proyek" class="h-40 rounded-xl object-cover border border-slate-200">
@@ -155,7 +155,7 @@
                 <!-- Structured Location Fields -->
                 <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-3 sm:gap-0">
-                        <label class="block text-sm font-bold text-slate-900">Lokasi Proyek (Opsional)</label>
+                        <label class="block text-sm font-bold text-slate-900">Lokasi Proyek</label>
                         <div class="flex flex-wrap items-center gap-3 sm:gap-4">
                             <template x-if="isSameAsOffice">
                                 <label class="flex items-center gap-2 cursor-pointer">
@@ -198,6 +198,9 @@
                                     <option value="{{ $prov->id }}">{{ $prov->name }}</option>
                                 @endforeach
                             </x-form.select>
+                            <template x-if="errors.province_id">
+                                <p class="text-red-500 text-xs mt-1" x-text="errors.province_id"></p>
+                            </template>
                         </div>
                         <div>
                             <x-form.select 
@@ -213,6 +216,9 @@
                                     <option :value="r.id" x-text="r.name"></option>
                                 </template>
                             </x-form.select>
+                            <template x-if="errors.regency_id">
+                                <p class="text-red-500 text-xs mt-1" x-text="errors.regency_id"></p>
+                            </template>
                         </div>
                         <div>
                             <x-form.select 
@@ -228,6 +234,9 @@
                                     <option :value="d.id" x-text="d.name"></option>
                                 </template>
                             </x-form.select>
+                            <template x-if="errors.district_id">
+                                <p class="text-red-500 text-xs mt-1" x-text="errors.district_id"></p>
+                            </template>
                         </div>
                         <div>
                             <x-form.select 
@@ -243,18 +252,24 @@
                                     <option :value="v.id" x-text="v.name"></option>
                                 </template>
                             </x-form.select>
+                            <template x-if="errors.village_id">
+                                <p class="text-red-500 text-xs mt-1" x-text="errors.village_id"></p>
+                            </template>
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap</label>
                         <textarea name="address" x-model="address" @input="uncheckShortcuts()" rows="2" class="block w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500" placeholder="Jl. Raya No. 123..."></textarea>
+                        <template x-if="errors.address">
+                            <p class="text-red-500 text-xs mt-1" x-text="errors.address"></p>
+                        </template>
                         @error('address') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-2">Batas Waktu Penawaran / Pendaftaran (Opsional)</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Batas Waktu Penawaran / Pendaftaran (Opsional) <x-badge-editable /></label>
                         <input type="date" name="offer_end_date" value="{{ old('offer_end_date') }}" class="block w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors">
                         @error('offer_end_date')
                             <p class="text-red-500 text-xs mt-1 font-semibold">{{ $message }}</p>
@@ -264,14 +279,14 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6" x-show="!isUmkm" x-cloak>
                     <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-2">Target Mulai Pelaksanaan Proyek (Opsional)</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Rencana Mulai Pelaksanaan Proyek (Opsional) <x-badge-editable /></label>
                         <input type="date" name="project_start_date" value="{{ old('project_start_date') }}" class="block w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors">
                         @error('project_start_date')
                             <p class="text-red-500 text-xs mt-1 font-semibold">{{ $message }}</p>
                         @enderror
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-2">Target Selesai Pelaksanaan Proyek (Opsional)</label>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Rencana Selesai Pelaksanaan Proyek (Opsional) <x-badge-editable /></label>
                         <input type="date" name="project_end_date" value="{{ old('project_end_date') }}" class="block w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-colors">
                         @error('project_end_date')
                             <p class="text-red-500 text-xs mt-1 font-semibold">{{ $message }}</p>
@@ -281,7 +296,7 @@
                 
                 <!-- Offerings -->
                 <div class="bg-blue-50/50 p-6 rounded-xl border border-blue-100">
-                    <label class="block text-sm font-bold text-blue-900 mb-1" x-text="getOfferingsTitle()"></label>
+                    <label class="block text-sm font-bold text-blue-900 mb-1"><span x-text="getOfferingsTitle()"></span> <x-badge-editable /></label>
                     <p class="text-xs text-blue-600 mb-4" x-text="getOfferingsDesc()"></p>
                     
                     <template x-for="(item, index) in offerings" :key="index">
@@ -305,7 +320,7 @@
 
                 <!-- Requirements -->
                 <div class="bg-amber-50/50 p-6 rounded-xl border border-amber-100">
-                    <label class="block text-sm font-bold text-amber-900 mb-1" x-text="getRequirementsTitle()"></label>
+                    <label class="block text-sm font-bold text-amber-900 mb-1"><span x-text="getRequirementsTitle()"></span> <x-badge-editable /></label>
                     <p class="text-xs text-amber-600 mb-4" x-text="getRequirementsDesc()"></p>
                     
                     <template x-for="(item, index) in requirements" :key="index">
@@ -341,6 +356,27 @@
                     {{ $company->isUMKM() ? 'Tawarkan' : 'Terbitkan' }}
                 </button>
             </div>
+
+            
+            <!-- Publish Modal -->
+            <x-modal.confirm 
+                showProperty="showPublishModal" 
+                title="Konfirmasi Penerbitan"
+                iconBgClass="bg-blue-100"
+                iconTextClass="text-blue-600">
+                <x-slot:icon>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </x-slot:icon>
+                
+                <p class="mb-4 text-slate-600 text-left">Pastikan keseluruhan data dan informasi sudah benar dan sesuai. Proyek tidak lagi dapat dihapus setelah ada proposal yang masuk.</p>
+                <p class="text-slate-600 text-left">Akses pengeditan hanya akan terbatas pada kolom yang ditandai dengan <x-badge-editable /></p>
+                
+                <x-slot:actions>
+                    <button type="button" @click="confirmPublish()" class="w-full sm:w-auto px-5 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors shadow-sm flex items-center justify-center gap-2">
+                        Ya, Terbitkan
+                    </button>
+                </x-slot:actions>
+            </x-modal.confirm>
             
         </form>
     </div>@endsection

@@ -14,7 +14,7 @@ class UpdateProjectRequest extends FormRequest
 
     public function rules()
     {
-        return [
+        $rules = [
             'status' => 'nullable|in:draft,published,closed',
             'type' => 'required|in:subkontrak,rantai_pasok,outsourcing,konstruksi,kso,perdagangan,distribusi',
             'title' => 'required|string|max:255',
@@ -23,11 +23,11 @@ class UpdateProjectRequest extends FormRequest
             'estimated_value' => 'nullable|numeric',
             'is_budget_negotiable' => 'nullable|boolean',
             'image' => 'nullable|image|max:5120',
-            'province_id' => 'nullable|required_with:regency_id,district_id,village_id,address|string|max:255',
-            'regency_id' => 'nullable|required_with:province_id,district_id,village_id,address|string|max:255',
-            'district_id' => 'nullable|required_with:province_id,regency_id,village_id,address|string|max:255',
-            'village_id' => 'nullable|required_with:province_id,regency_id,district_id,address|string|max:255',
-            'address' => 'nullable|required_with:province_id,regency_id,district_id,village_id|string',
+            'province_id' => 'required|string|max:255',
+            'regency_id' => 'required|string|max:255',
+            'district_id' => 'required|string|max:255',
+            'village_id' => 'required|string|max:255',
+            'address' => 'required|string',
             'offer_end_date' => [
                 'nullable',
                 'date',
@@ -50,16 +50,31 @@ class UpdateProjectRequest extends FormRequest
             'requirements' => 'required|array',
             'offerings' => 'required|array',
         ];
+
+        $project = $this->route('project');
+        if ($project && $project->status === 'published') {
+            $rules['type'] = 'nullable|in:subkontrak,rantai_pasok,outsourcing,konstruksi,kso,perdagangan,distribusi';
+            $rules['title'] = 'nullable|string|max:255';
+            $rules['description'] = 'nullable|string';
+            $rules['ruang_lingkup'] = 'nullable|string';
+            $rules['province_id'] = 'nullable|string|max:255';
+            $rules['regency_id'] = 'nullable|string|max:255';
+            $rules['district_id'] = 'nullable|string|max:255';
+            $rules['village_id'] = 'nullable|string|max:255';
+            $rules['address'] = 'nullable|string';
+        }
+
+        return $rules;
     }
 
     public function messages()
     {
         return [
-            'province_id.required_with' => 'Provinsi wajib diisi jika lokasi proyek lainnya diisi.',
-            'regency_id.required_with' => 'Kabupaten/Kota wajib diisi jika lokasi proyek lainnya diisi.',
-            'district_id.required_with' => 'Kecamatan wajib diisi jika lokasi proyek lainnya diisi.',
-            'village_id.required_with' => 'Desa/Kelurahan wajib diisi jika lokasi proyek lainnya diisi.',
-            'address.required_with' => 'Alamat lengkap wajib diisi jika lokasi proyek lainnya diisi.',
+            'province_id.required' => 'Provinsi wajib diisi.',
+            'regency_id.required' => 'Kabupaten/Kota wajib diisi.',
+            'district_id.required' => 'Kecamatan wajib diisi.',
+            'village_id.required' => 'Desa/Kelurahan wajib diisi.',
+            'address.required' => 'Alamat lengkap wajib diisi.',
             'project_start_date.after' => 'Mulai pelaksanaan tidak boleh lebih awal dari batas penawaran.',
             'project_end_date.after' => 'Selesai pelaksanaan tidak boleh lebih awal dari mulai pelaksanaan.',
         ];

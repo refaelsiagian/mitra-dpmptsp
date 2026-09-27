@@ -27,6 +27,8 @@ function projectForm(config) {
         },
 
         errors: {},
+        showPublishModal: false,
+        isConfirmedPublish: false,
 
         validate(e) {
             this.errors = {};
@@ -53,12 +55,51 @@ function projectForm(config) {
                 this.errors.requirements = 'Minimal satu item wajib diisi.';
             }
 
+            if (!this.province_id) {
+                this.errors.province_id = 'Provinsi wajib dipilih.';
+            }
+            if (!this.regency_id) {
+                this.errors.regency_id = 'Kabupaten/Kota wajib dipilih.';
+            }
+            if (!this.district_id) {
+                this.errors.district_id = 'Kecamatan wajib dipilih.';
+            }
+            if (!this.village_id) {
+                this.errors.village_id = 'Desa/Kelurahan wajib dipilih.';
+            }
+            if (!this.address || this.address.trim() === '') {
+                this.errors.address = 'Alamat lengkap wajib diisi.';
+            }
+
             if (Object.keys(this.errors).length > 0) {
                 e.preventDefault(); // Prevent form submission
                 
                 // Scroll to top to see errors
                 window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
             }
+
+            if (e.submitter && e.submitter.value === 'published' && !this.isConfirmedPublish) {
+                e.preventDefault();
+                this.showPublishModal = true;
+            }
+        },
+
+        confirmPublish() {
+            this.isConfirmedPublish = true;
+            this.showPublishModal = false;
+            setTimeout(() => {
+                const form = document.getElementById('project-form') || document.querySelector('form[action*="projects"]');
+                if (form) {
+                    const btn = document.createElement('button');
+                    btn.type = 'submit';
+                    btn.name = 'status';
+                    btn.value = 'published';
+                    btn.style.display = 'none';
+                    form.appendChild(btn);
+                    btn.click();
+                }
+            }, 100);
         },
 
         getOfferingsTitle() {
