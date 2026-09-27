@@ -53,7 +53,7 @@
 
     <!-- Grand Total Section -->
     <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
+        <div class="hidden sm:block">
             <p class="text-sm font-bold text-slate-500 uppercase tracking-wider">Total Rencana Anggaran</p>
             <p class="text-xs text-slate-400">Penjumlahan otomatis dari seluruh kategori utama di atas.</p>
         </div>

@@ -19,18 +19,18 @@
     <!-- We also autofill estimated_value in parent form -->
     <input type="hidden" name="estimated_value" :value="grandTotal">
     
-    <div class="flex items-center justify-between mb-4">
-        <div>
-            <h3 class="text-lg font-bold text-slate-800">Rencana Anggaran Biaya (RAB)</h3>
-            <p class="text-sm text-slate-500">Buat rincian anggaran biaya proyek Anda di sini. Total otomatis dihitung.</p>
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div class="min-w-0">
+            <label class="block text-sm font-bold text-slate-700 mb-1">Rencana Anggaran Biaya (RAB)</label>
+            <p class="text-xs text-slate-500">Buat rincian anggaran biaya proyek Anda di sini. Total otomatis dihitung.</p>
         </div>
-        <div class="flex items-center gap-2">
-            <button type="button" @click="resetToInitial()" x-show="hasChanges" x-transition.opacity class="shrink-0 px-3 py-2 bg-slate-100 text-slate-700 hover:bg-slate-200 text-sm font-bold rounded-xl transition-colors flex items-center gap-2 shadow-sm border border-slate-200" title="Reset ke RAB awal">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                <span class="hidden sm:inline">Reset</span>
+        <div class="flex items-center gap-2 w-full min-[480px]:w-auto ml-auto">
+            <button type="button" @click="resetToInitial()" x-show="hasChanges" x-transition.opacity class="flex-1 min-[480px]:flex-none justify-center px-2.5 py-1.5 sm:px-3 sm:py-2 bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-bold rounded-lg sm:rounded-xl transition-colors flex items-center gap-1.5 sm:gap-2 shadow-sm border border-slate-200" title="Reset ke RAB awal">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span>Reset</span>
             </button>
-            <button type="button" @click="addCategory()" class="shrink-0 px-2 py-2 bg-slate-800 text-white text-sm font-bold rounded-xl hover:bg-slate-900 transition-colors flex items-center gap-2 shadow-sm">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            <button type="button" @click="addCategory()" class="flex-1 min-[480px]:flex-none justify-center px-2.5 py-1.5 sm:px-3 sm:py-2 bg-slate-800 text-white text-xs sm:text-sm font-bold rounded-lg sm:rounded-xl hover:bg-slate-900 transition-colors flex items-center gap-1.5 sm:gap-2 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                 Kategori Utama
             </button>
         </div>
@@ -118,7 +118,7 @@
 
         <!-- Grand Total -->
         <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
+            <div class="hidden sm:block">
                 <p class="text-sm font-bold text-slate-500 uppercase tracking-wider">Total Rencana Anggaran</p>
                 <p class="text-xs text-slate-400">Penjumlahan otomatis dari seluruh kategori utama di atas.</p>
             </div>
