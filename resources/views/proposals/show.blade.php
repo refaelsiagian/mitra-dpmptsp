@@ -28,7 +28,7 @@
     };
 @endphp
 
-<div class="max-w-5xl mx-auto pb-10" x-data="{ showNegotiationModal: false, showAcceptModal: false, showRejectModal: false }">
+<div class="max-w-5xl mx-auto pb-10" x-data="{ showNegotiationModal: false, showAcceptModal: false, showRejectModal: false, showOpenRevisionModal: false }">
     <div class="pt-4 mb-6 flex items-center justify-between">
         <div>
             <h1 class="text-2xl font-bold text-slate-900">Detail {{ $isKetertarikan ? 'Ketertarikan' : 'Proposal' }}</h1>
@@ -58,31 +58,94 @@
             @if($isProjectOwner)
                 @if(in_array($proposal->status, ['reviewed', 'negotiating']))
                     @if($proposal->status === 'negotiating')
-                    <button type="button" @click="showAcceptModal = true" class="w-full md:w-auto justify-center px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        Terima
-                    </button>
-                    @endif
-
-                    <button type="button" @click="showRejectModal = true" class="w-full md:w-auto justify-center px-5 py-2.5 bg-white border border-red-200 text-red-600 hover:bg-red-50 rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                        Tolak
-                    </button>
-                    
-                    @if($proposal->status === 'reviewed')
-                    <button type="button" @click="showNegotiationModal = true" class="w-full md:w-auto justify-center px-5 py-2.5 bg-white border border-blue-200 text-blue-600 hover:bg-blue-50 rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                        Mulai Negosiasi
-                    </button>
+                        @if(!$proposal->is_revision_allowed)
+                            <button type="button" @click="showOpenRevisionModal = true" class="w-full md:w-auto justify-center px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-300 rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+                                Buka Akses Revisi
+                            </button>
+                            <button type="button" @click="showAcceptModal = true" class="w-full md:w-auto justify-center px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                Terima
+                            </button>
+                            <button type="button" @click="showRejectModal = true" class="w-full md:w-auto justify-center px-5 py-2.5 bg-white border border-red-200 text-red-600 hover:bg-red-50 rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                Tolak
+                            </button>
+                        @else
+                            <div x-data="{ showTooltip: false }" class="relative w-full md:w-auto" @mouseenter="showTooltip = true" @mouseleave="showTooltip = false">
+                                <div class="flex gap-3">
+                                    <button type="button" disabled class="w-full md:w-auto justify-center px-5 py-2.5 bg-emerald-600/50 text-white rounded-xl text-sm font-bold shadow-sm flex items-center gap-2 cursor-not-allowed">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                                        Terima
+                                    </button>
+                                    <button type="button" disabled class="w-full md:w-auto justify-center px-5 py-2.5 bg-white border border-red-200/50 text-red-600/50 rounded-xl text-sm font-bold shadow-sm flex items-center gap-2 cursor-not-allowed">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                                        Tolak
+                                    </button>
+                                </div>
+                                <!-- Stylized Tooltip -->
+                                <div x-show="showTooltip" 
+                                     x-transition:enter="transition ease-out duration-200" 
+                                     x-transition:enter-start="opacity-0 translate-y-1" 
+                                     x-transition:enter-end="opacity-100 translate-y-0" 
+                                     x-transition:leave="transition ease-in duration-150" 
+                                     x-transition:leave-start="opacity-100 translate-y-0" 
+                                     x-transition:leave-end="opacity-0 translate-y-1"
+                                     class="absolute bottom-full right-0 md:right-auto md:left-1/2 md:-translate-x-1/2 mb-3 w-64 bg-slate-900 text-left rounded-xl p-3 shadow-xl z-50 pointer-events-none border border-slate-700" style="display: none;">
+                                    <div class="font-bold text-white text-xs mb-1.5 flex items-center gap-1.5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                        Akses Revisi Terbuka
+                                    </div>
+                                    <p class="text-[11px] text-slate-300 leading-relaxed">Tindakan ini ditangguhkan karena akses revisi RAB masih <strong class="text-white">terbuka</strong> untuk mitra.</p>
+                                    <div class="absolute -bottom-1.5 right-6 md:right-auto md:left-1/2 md:-translate-x-1/2 w-3 h-3 bg-slate-900 border-b border-r border-slate-700 rotate-45"></div>
+                                </div>
+                            </div>
+                        @endif
+                    @elseif($proposal->status === 'reviewed')
+                        <button type="button" @click="showRejectModal = true" class="w-full md:w-auto justify-center px-5 py-2.5 bg-white border border-red-200 text-red-600 hover:bg-red-50 rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                            Tolak
+                        </button>
+                        <button type="button" @click="showNegotiationModal = true" class="w-full md:w-auto justify-center px-5 py-2.5 bg-white border border-blue-200 text-blue-600 hover:bg-blue-50 rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            Mulai Negosiasi
+                        </button>
                     @endif
                 @endif
             @endif
 
             @if($isSender && $proposal->status === 'negotiating')
-                <a href="{{ route('proposals.edit-rab', $proposal->id) }}" wire:navigate class="w-full md:w-auto justify-center px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
-                    Revisi RAB & Penawaran
-                </a>
+                @if($proposal->is_revision_allowed)
+                    <a href="{{ route('proposals.edit-rab', $proposal->id) }}" wire:navigate class="w-full md:w-auto justify-center px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+                        Revisi RAB & Penawaran
+                    </a>
+                @else
+                    <div x-data="{ showTooltip: false }" class="relative w-full md:w-auto" @mouseenter="showTooltip = true" @mouseleave="showTooltip = false">
+                        <button type="button" disabled class="w-full md:w-auto justify-center px-5 py-2.5 bg-slate-200 text-slate-500 rounded-xl text-sm font-bold shadow-sm flex items-center gap-2 cursor-not-allowed opacity-80 border border-slate-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            Revisi RAB Terkunci
+                        </button>
+                        
+                        <!-- Stylized Tooltip -->
+                        <div x-show="showTooltip" 
+                             x-transition:enter="transition ease-out duration-200" 
+                             x-transition:enter-start="opacity-0 translate-y-1" 
+                             x-transition:enter-end="opacity-100 translate-y-0" 
+                             x-transition:leave="transition ease-in duration-150" 
+                             x-transition:leave-start="opacity-100 translate-y-0" 
+                             x-transition:leave-end="opacity-0 translate-y-1"
+                             class="absolute bottom-full right-0 md:right-auto md:left-1/2 md:-translate-x-1/2 mb-3 w-64 bg-slate-900 text-left rounded-xl p-3 shadow-xl z-50 pointer-events-none border border-slate-700" style="display: none;">
+                            <div class="font-bold text-white text-xs mb-1.5 flex items-center gap-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                Akses Terkunci
+                            </div>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">Akses revisi saat ini dikunci. Silakan diskusi di <strong class="text-white">Ruang Negosiasi (Chat)</strong> untuk meminta izin revisi dari pemilik proyek.</p>
+                            <!-- Triangle Arrow -->
+                            <div class="absolute -bottom-1.5 right-6 md:right-auto md:left-1/2 md:-translate-x-1/2 w-3 h-3 bg-slate-900 border-b border-r border-slate-700 rotate-45"></div>
+                        </div>
+                    </div>
+                @endif
             @endif
         </div>
     </div>
@@ -387,6 +450,34 @@
             </form>
         </x-slot:actions>
     </x-modal.confirm>
+
+    <!-- Open Revision Modal -->
+    <x-modal.confirm 
+        showProperty="showOpenRevisionModal" 
+        title="Buka Akses Revisi?"
+        iconBgClass="bg-amber-100"
+        iconTextClass="text-amber-800">
+        <x-slot:icon>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+        </x-slot:icon>
+        
+        <p class="mb-3 text-slate-600">Anda akan membuka kunci akses revisi RAB untuk mitra. Saat akses terbuka, mitra dapat mengubah rincian anggaran yang telah diajukan.</p>
+        <div class="bg-blue-50 border border-blue-200 text-blue-800 p-3 rounded-xl text-sm mb-2">
+            <strong class="block mb-1">Informasi:</strong>
+            Setelah mitra mengirimkan hasil revisinya, <strong>akses akan otomatis terkunci kembali</strong> untuk menjaga keamanan data.
+        </div>
+        
+        <x-slot:actions>
+            <form action="{{ route('proposals.toggle-revision', $proposal->id) }}" method="POST" class="m-0">
+                @csrf
+                @method('PATCH')
+                <button type="submit" class="w-full sm:w-auto px-5 py-2.5 text-sm font-bold text-white bg-amber-500 hover:bg-amber-600 rounded-xl transition-colors shadow-sm">
+                    Buka Akses Sekarang
+                </button>
+            </form>
+        </x-slot:actions>
+    </x-modal.confirm>
 </div>
+
 
 @endsection

@@ -28,7 +28,7 @@
     @endif
 
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <form action="{{ route('proposals.update-rab', $proposal->id) }}" method="POST" x-data="rabRevisionForm()" @rab-changed.window="hasChanges = $event.detail.hasChanges">
+        <form id="edit-rab-form" action="{{ route('proposals.update-rab', $proposal->id) }}" method="POST" x-data="rabRevisionForm()" @rab-changed.window="hasChanges = $event.detail.hasChanges">
             @csrf
             @method('PUT')
             <input type="hidden" name="rab_mode" value="builder">
@@ -67,7 +67,8 @@
             <!-- Footer -->
             <div class="px-6 md:px-8 py-5 bg-slate-50 border-t border-slate-200 flex flex-col-reverse md:flex-row justify-end items-center gap-3">
                 <a wire:navigate href="{{ route('proposals.show', $proposal->id) }}" class="w-full md:w-auto px-6 py-3 bg-white border border-slate-300 text-slate-700 font-bold rounded-xl text-sm hover:bg-slate-50 transition-colors shadow-sm text-center">Batal</a>
-                <button type="submit" 
+                <button type="button" 
+                    @click="showSubmitModal = true"
                     :disabled="!hasChanges"
                     :class="!hasChanges ? 'opacity-50 cursor-not-allowed bg-slate-400 hover:bg-slate-400 shadow-none' : 'bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-600/20'"
                     class="w-full md:w-auto px-8 py-3 text-white font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-2">
@@ -75,6 +76,29 @@
                     Simpan Revisi
                 </button>
             </div>
+
+            <!-- Submit Confirmation Modal -->
+            <x-modal.confirm 
+                showProperty="showSubmitModal" 
+                title="Kirim Revisi RAB?"
+                iconBgClass="bg-blue-100"
+                iconTextClass="text-blue-600">
+                <x-slot:icon>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/></svg>
+                </x-slot:icon>
+                
+                <p class="mb-3 text-slate-600">Apakah Anda sudah yakin dengan rincian anggaran yang direvisi ini?</p>
+                <div class="bg-amber-50 border border-amber-200 text-amber-800 p-3 rounded-xl text-sm mb-2">
+                    <strong class="block mb-1">Perhatian!</strong>
+                    Setelah revisi dikirim, <strong>akses revisi akan otomatis terkunci kembali</strong>. Anda tidak akan bisa mengubahnya lagi kecuali pemilik proyek membuka aksesnya.
+                </div>
+                
+                <x-slot:actions>
+                    <button type="submit" form="edit-rab-form" class="w-full sm:w-auto px-5 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-colors shadow-sm flex items-center justify-center gap-2">
+                        Ya, Kirim Revisi Sekarang
+                    </button>
+                </x-slot:actions>
+            </x-modal.confirm>
         </form>
     </div>
 </div>
@@ -82,7 +106,8 @@
 <script>
 function rabRevisionForm() {
     return {
-        hasChanges: false
+        hasChanges: false,
+        showSubmitModal: false
     }
 }
 </script>

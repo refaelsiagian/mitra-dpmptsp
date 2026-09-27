@@ -17,10 +17,12 @@ class Proposal extends Model
         'attachment',
         'pinned_portfolios',
         'status',
+        'is_revision_allowed',
     ];
 
     protected $casts = [
         'pinned_portfolios' => 'array',
+        'is_revision_allowed' => 'boolean',
     ];
 
     public function project()

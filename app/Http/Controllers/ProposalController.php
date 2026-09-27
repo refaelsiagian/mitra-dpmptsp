@@ -179,6 +179,9 @@ class ProposalController extends Controller
         if ($proposal->status !== 'negotiating') {
             return back()->with('error', 'Revisi RAB hanya dapat dilakukan pada tahap negosiasi.');
         }
+        if (!$proposal->is_revision_allowed) {
+            return back()->with('error', 'Akses revisi RAB saat ini dikunci. Silakan hubungi pemilik proyek.');
+        }
         return view('proposals.edit-rab', compact('proposal'));
     }
 
@@ -190,6 +193,9 @@ class ProposalController extends Controller
         }
         if ($proposal->status !== 'negotiating') {
             return back()->with('error', 'Revisi RAB hanya dapat dilakukan pada tahap negosiasi.');
+        }
+        if (!$proposal->is_revision_allowed) {
+            return back()->with('error', 'Akses revisi RAB saat ini dikunci. Silakan hubungi pemilik proyek.');
         }
 
         $rabData = json_decode($request->input('rab_data'), true) ?? [];
@@ -249,6 +255,7 @@ class ProposalController extends Controller
         $message->load('sender');
         broadcast(new \App\Events\MessageSent($message))->toOthers();
         
+        \DB::table('proposals')->where('id', $proposal->id)->update(['is_revision_allowed' => \DB::raw('false')]);
         $proposal->touch();
 
         return redirect()->route('proposals.show', $proposal->id)->with('success', 'RAB berhasil direvisi.');
@@ -268,5 +275,35 @@ class ProposalController extends Controller
         }
 
         return view('proposals.compare-rab', compact('proposal'));
+    }
+
+    public function toggleRevision(Proposal $proposal)
+    {
+        $user = auth()->user();
+        
+        // Only project owner can toggle revision access
+        if ($proposal->project->company_id !== $user->company->id) {
+            abort(403);
+        }
+
+        $newStatus = !$proposal->is_revision_allowed;
+        \DB::table('proposals')->where('id', $proposal->id)->update(['is_revision_allowed' => $newStatus ? \DB::raw('true') : \DB::raw('false')]);
+        $proposal->is_revision_allowed = $newStatus;
+
+        $statusMessage = $newStatus 
+            ? "Akses revisi RAB telah DIBUKA. Pihak vendor sekarang dapat merevisi RAB/Penawaran."
+            : "Akses revisi RAB telah DIKUNCI.";
+
+        $message = $proposal->messages()->create([
+            'company_id' => $user->company->id,
+            'body' => "📢 [SISTEM] " . $statusMessage,
+            'is_read' => 'false'
+        ]);
+
+        $message->load('sender');
+        broadcast(new \App\Events\MessageSent($message))->toOthers();
+        $proposal->touch();
+
+        return back()->with('success', 'Akses revisi RAB berhasil ' . ($newStatus ? 'dibuka' : 'dikunci') . '.');
     }
 }
