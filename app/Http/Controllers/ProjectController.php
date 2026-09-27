@@ -121,6 +121,7 @@ class ProjectController extends Controller
     public function edit(\App\Models\Project $project)
     {
         $this->authorize('update', $project);
+        abort_if($project->status === 'closed', 403, 'This action is unauthorized.');
         
         $company = auth()->user()->company;
         $provinces = \App\Models\Province::orderBy('name')->get();
@@ -130,6 +131,7 @@ class ProjectController extends Controller
     public function update(\App\Http\Requests\UpdateProjectRequest $request, \App\Models\Project $project)
     {
         $this->authorize('update', $project);
+        abort_if($project->status === 'closed', 403, 'This action is unauthorized.');
 
         $validated = $request->validated();
         
