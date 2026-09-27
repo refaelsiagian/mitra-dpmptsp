@@ -18,6 +18,17 @@
     --font-sans: 'Cabin', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+/* Ensure buttons have pointer cursor */
+button, 
+[role="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+select,
+summary {
+    cursor: pointer;
+}
+
 /* Custom Utilities */
 .hide-scrollbar::-webkit-scrollbar {
     display: none;
