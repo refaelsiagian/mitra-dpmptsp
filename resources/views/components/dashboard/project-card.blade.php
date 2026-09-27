@@ -137,13 +137,17 @@
                     </button>
                     @endif
                     
-                    @if($project->closing_at)
+                    @php
+                        $cannotEdit = $project->closing_at || in_array($project->status, ['closed', 'completed', 'cancelled']) || $project->proposals()->where('status', 'accepted')->exists();
+                        $editTooltip = $project->closing_at ? 'Proyek segera ditutup, tindakan pengubahan ditangguhkan' : 'Telah ada kemitraan terjalin, tindakan pengubahan ditangguhkan.';
+                    @endphp
+                    @if($cannotEdit)
                         <div x-data="{ showTooltip: false }" class="relative" @mouseenter="showTooltip = true" @mouseleave="showTooltip = false">
                             <button type="button" disabled class="px-4 py-1.5 bg-slate-50 border border-slate-200 text-slate-400 text-xs font-bold rounded-lg cursor-not-allowed whitespace-nowrap text-center">
                                 Edit
                             </button>
                             <div x-show="showTooltip" x-transition.opacity class="absolute bottom-full right-0 mb-2 w-48 p-2 bg-slate-800 text-white text-[11px] leading-tight font-medium rounded-lg shadow-xl z-50 text-center" style="display: none;">
-                                Proyek segera ditutup, tindakan pengubahan ditangguhkan
+                                {{ $editTooltip }}
                                 <div class="absolute -bottom-1 right-5 w-2 h-2 bg-slate-800 transform rotate-45"></div>
                             </div>
                         </div>
@@ -172,8 +176,8 @@
                             </button>
                         </form>
 
-                        @if($project->closing_at)
-                            <button type="button" disabled class="flex items-center gap-2 px-4 py-2 text-sm text-slate-400 bg-slate-50 cursor-not-allowed w-full text-left font-medium" title="Proyek segera ditutup, tindakan pengubahan ditangguhkan">
+                        @if($cannotEdit)
+                            <button type="button" disabled class="flex items-center gap-2 px-4 py-2 text-sm text-slate-400 bg-slate-50 cursor-not-allowed w-full text-left font-medium" title="{{ $editTooltip }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-300"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
                                 Edit Proyek
                             </button>

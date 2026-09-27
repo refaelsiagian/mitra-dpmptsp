@@ -388,12 +388,6 @@
                 </div>
                 
                 <!-- Calls to Action (Viewer Only) -->
-                @if(auth()->check() && auth()->user()->company && auth()->user()->company->id === $project->company_id)
-                    <div class="flex gap-3 mt-4 lg:hidden">
-                        <a wire:navigate href="{{ route('projects.edit', $project->id) }}" class="flex-1 py-3 bg-white border-2 border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 font-bold rounded-xl text-center transition-colors">Edit</a>
-                        <button class="flex-1 py-3 bg-red-50 text-red-600 hover:bg-red-100 font-bold rounded-xl text-center transition-colors">Tutup</button>
-                    </div>
-                @else
                     @can('submitProposal', $project)
                     <div class="mt-6 hidden lg:block">
                         @php
@@ -418,7 +412,6 @@
                         @endif
                     </div>
                     @endcan
-                @endif
             </div>
         </div>
         
