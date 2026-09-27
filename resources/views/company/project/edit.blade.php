@@ -228,44 +228,63 @@
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Provinsi</label>
-                            <select name="province_id" x-model="province_id" @change="fetchRegencies(); uncheckShortcuts()" class="block w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500">
+                            <x-form.select 
+                                name="province_id" 
+                                label="Provinsi" 
+                                id="province_id" 
+                                x-model="province_id" 
+                                @change="fetchRegencies(); uncheckShortcuts()"
+                            >
                                 <option value="" disabled>Pilih Provinsi...</option>
                                 @foreach($provinces as $prov)
                                     <option value="{{ $prov->id }}">{{ $prov->name }}</option>
                                 @endforeach
-                            </select>
-                            @error('province_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </x-form.select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Kabupaten/Kota</label>
-                            <select name="regency_id" x-model="regency_id" @change="fetchDistricts(); uncheckShortcuts()" :disabled="!province_id" class="block w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:cursor-not-allowed">
+                            <x-form.select 
+                                name="regency_id" 
+                                label="Kabupaten/Kota" 
+                                id="regency_id" 
+                                x-model="regency_id" 
+                                @change="fetchDistricts(); uncheckShortcuts()" 
+                                x-bind:disabled="!province_id"
+                            >
                                 <option value="" disabled>Pilih Kabupaten/Kota...</option>
                                 <template x-for="r in regencies" :key="r.id">
                                     <option :value="r.id" x-text="r.name"></option>
                                 </template>
-                            </select>
-                            @error('regency_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </x-form.select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Kecamatan</label>
-                            <select name="district_id" x-model="district_id" @change="fetchVillages(); uncheckShortcuts()" :disabled="!regency_id" class="block w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:cursor-not-allowed">
+                            <x-form.select 
+                                name="district_id" 
+                                label="Kecamatan" 
+                                id="district_id" 
+                                x-model="district_id" 
+                                @change="fetchVillages(); uncheckShortcuts()" 
+                                x-bind:disabled="!regency_id"
+                            >
                                 <option value="" disabled>Pilih Kecamatan...</option>
                                 <template x-for="d in districts" :key="d.id">
                                     <option :value="d.id" x-text="d.name"></option>
                                 </template>
-                            </select>
-                            @error('district_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </x-form.select>
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">Desa/Kelurahan</label>
-                            <select name="village_id" x-model="village_id" @change="uncheckShortcuts()" :disabled="!district_id" class="block w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 disabled:bg-slate-100 disabled:cursor-not-allowed">
+                            <x-form.select 
+                                name="village_id" 
+                                label="Desa/Kelurahan" 
+                                id="village_id" 
+                                x-model="village_id" 
+                                @change="uncheckShortcuts()" 
+                                x-bind:disabled="!district_id"
+                            >
                                 <option value="" disabled>Pilih Desa/Kelurahan...</option>
                                 <template x-for="v in villages" :key="v.id">
                                     <option :value="v.id" x-text="v.name"></option>
                                 </template>
-                            </select>
-                            @error('village_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </x-form.select>
                         </div>
                     </div>
                     <div>
