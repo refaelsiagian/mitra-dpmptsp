@@ -60,7 +60,7 @@
                         @if($project->rab)
                         <label class="relative flex items-start p-4 cursor-pointer rounded-xl border-2 transition-all duration-200" :class="rabMode === 'use_project' ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white hover:border-blue-300'">
                             <div class="flex items-center h-5">
-                                <input type="radio" name="rab_mode" value="use_project" x-model="rabMode" class="w-5 h-5 text-blue-600 border-slate-300 focus:ring-blue-600 focus:ring-2">
+                                <input type="radio" name="rab_mode" value="use_project" x-model="rabMode" class="w-5 h-5 text-blue-600 border-slate-300 focus:ring-0 focus:ring-offset-0 focus:outline-none">
                             </div>
                             <div class="ml-3 text-sm flex-1">
                                 <span class="font-bold text-slate-900 block">Setujui RAB Proyek</span>
@@ -70,7 +70,7 @@
                         
                         <label class="relative flex items-start p-4 cursor-pointer rounded-xl border-2 transition-all duration-200" :class="rabMode === 'edit_project' ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white hover:border-blue-300'">
                             <div class="flex items-center h-5">
-                                <input type="radio" name="rab_mode" value="edit_project" x-model="rabMode" class="w-5 h-5 text-blue-600 border-slate-300 focus:ring-blue-600 focus:ring-2">
+                                <input type="radio" name="rab_mode" value="edit_project" x-model="rabMode" class="w-5 h-5 text-blue-600 border-slate-300 focus:ring-0 focus:ring-offset-0 focus:outline-none">
                             </div>
                             <div class="ml-3 text-sm flex-1">
                                 <span class="font-bold text-slate-900 block">Sesuaikan RAB Proyek</span>
@@ -81,7 +81,7 @@
                         
                         <label class="relative flex items-start p-4 cursor-pointer rounded-xl border-2 transition-all duration-200" :class="rabMode === 'create_new' ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white hover:border-blue-300'">
                             <div class="flex items-center h-5">
-                                <input type="radio" name="rab_mode" value="create_new" x-model="rabMode" class="w-5 h-5 text-blue-600 border-slate-300 focus:ring-blue-600 focus:ring-2">
+                                <input type="radio" name="rab_mode" value="create_new" x-model="rabMode" class="w-5 h-5 text-blue-600 border-slate-300 focus:ring-0 focus:ring-offset-0 focus:outline-none">
                             </div>
                             <div class="ml-3 text-sm flex-1">
                                 <span class="font-bold text-slate-900 block">Buat RAB Sendiri</span>

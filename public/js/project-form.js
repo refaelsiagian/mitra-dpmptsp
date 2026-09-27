@@ -133,7 +133,13 @@ function projectForm(config) {
 document.addEventListener('alpine:init', () => {
     Alpine.data('rabBuilder', (initialData) => ({
         categories: [],
+        initialCategories: [],
         initialPayloadStr: '',
+        showDeleteModal: false,
+        categoryToDelete: null,
+        showResetModal: false,
+        hasChanges: false,
+        
         
         getPayload() {
             return this.categories.map(cat => ({
@@ -168,14 +174,25 @@ document.addEventListener('alpine:init', () => {
                 ];
             }
             
-            // Record initial state for change detection
+            // Record initial state for change detection and resetting
+            this.initialCategories = JSON.parse(JSON.stringify(this.categories));
             this.initialPayloadStr = JSON.stringify(this.getPayload());
             
             // Watch for changes deeply (Alpine v3)
             this.$watch('categories', () => {
                 const currentPayloadStr = JSON.stringify(this.getPayload());
-                this.$dispatch('rab-changed', { hasChanges: currentPayloadStr !== this.initialPayloadStr });
+                this.hasChanges = currentPayloadStr !== this.initialPayloadStr;
+                this.$dispatch('rab-changed', { hasChanges: this.hasChanges });
             }, { deep: true });
+        },
+        
+        resetToInitial() {
+            this.showResetModal = true;
+        },
+        
+        confirmReset() {
+            this.categories = JSON.parse(JSON.stringify(this.initialCategories));
+            this.showResetModal = false;
         },
         
         generateId() {
@@ -190,10 +207,17 @@ document.addEventListener('alpine:init', () => {
             });
         },
         
-        removeCategory(catIndex) {
-            if(confirm('Hapus kategori ini beserta seluruh isinya?')) {
-                this.categories.splice(catIndex, 1);
+        confirmDeleteCategory(catIndex) {
+            this.categoryToDelete = catIndex;
+            this.showDeleteModal = true;
+        },
+        
+        removeCategory() {
+            if (this.categoryToDelete !== null) {
+                this.categories.splice(this.categoryToDelete, 1);
+                this.categoryToDelete = null;
             }
+            this.showDeleteModal = false;
         },
         
         addItem(catIndex) {

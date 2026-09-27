@@ -24,10 +24,16 @@
             <h3 class="text-lg font-bold text-slate-800">Rencana Anggaran Biaya (RAB)</h3>
             <p class="text-sm text-slate-500">Buat rincian anggaran biaya proyek Anda di sini. Total otomatis dihitung.</p>
         </div>
-        <button type="button" @click="addCategory()" class="shrink-0 px-2 py-2 bg-slate-800 text-white text-sm font-bold rounded-xl hover:bg-slate-900 transition-colors flex items-center gap-2 shadow-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-            Kategori Utama
-        </button>
+        <div class="flex items-center gap-2">
+            <button type="button" @click="resetToInitial()" x-show="hasChanges" x-transition.opacity class="shrink-0 px-3 py-2 bg-slate-100 text-slate-700 hover:bg-slate-200 text-sm font-bold rounded-xl transition-colors flex items-center gap-2 shadow-sm border border-slate-200" title="Reset ke RAB awal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span class="hidden sm:inline">Reset</span>
+            </button>
+            <button type="button" @click="addCategory()" class="shrink-0 px-2 py-2 bg-slate-800 text-white text-sm font-bold rounded-xl hover:bg-slate-900 transition-colors flex items-center gap-2 shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                Kategori Utama
+            </button>
+        </div>
     </div>
 
     <div class="w-full border border-slate-200 rounded-xl overflow-x-auto custom-scrollbar pb-2 bg-white shadow-sm">
@@ -57,7 +63,7 @@
                     <tr class="bg-blue-50/50 border-b border-slate-100">
                         <td class="px-2 py-3 text-center font-bold text-blue-700 border-r border-slate-200 relative group">
                             <span x-text="catIndex + 1"></span>
-                            <button type="button" x-show="categories.length > 1" @click="removeCategory(catIndex)" class="absolute top-1 right-1 text-red-400 hover:text-red-600 hover:bg-red-50 rounded p-0.5 transition-colors" title="Hapus Kategori">
+                            <button type="button" x-show="categories.length > 1" @click="confirmDeleteCategory(catIndex)" class="absolute top-1 right-1 text-red-400 hover:text-red-600 hover:bg-red-50 rounded p-0.5 transition-colors" title="Hapus Kategori">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                             </button>
                         </td>
@@ -121,4 +127,44 @@
                 <p class="text-xl md:text-2xl font-black text-slate-800 tracking-tight" x-text="formatCurrency(grandTotal)"></p>
             </div>
         </div>
+        
+    <!-- Delete Category Modal -->
+    <x-modal.confirm 
+        showProperty="showDeleteModal" 
+        title="Hapus Kategori Utama?"
+        iconBgClass="bg-red-100"
+        iconTextClass="text-red-600">
+        <x-slot:icon>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+        </x-slot:icon>
+        
+        <p class="mb-2">Apakah Anda yakin ingin menghapus <strong>kategori beserta seluruh sub komponen di dalamnya?</strong></p>
+        <p>Nilai grand total akan disesuaikan secara otomatis.</p>
+        
+        <x-slot:actions>
+            <button type="button" @click="removeCategory()" class="w-full sm:w-auto px-5 py-2.5 text-sm font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl transition-colors shadow-sm flex items-center justify-center gap-2">
+                Hapus Sekarang
+            </button>
+        </x-slot:actions>
+    </x-modal.confirm>
+
+    <!-- Reset RAB Modal -->
+    <x-modal.confirm 
+        showProperty="showResetModal" 
+        title="Kembalikan ke Versi Awal?"
+        iconBgClass="bg-slate-100"
+        iconTextClass="text-slate-600">
+        <x-slot:icon>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        </x-slot:icon>
+        
+        <p class="mb-2">Seluruh perubahan yang belum <strong>disimpan</strong> akan dibatalkan.</p>
+        <p>Apakah Anda yakin ingin mengembalikan tabel RAB ke versi awal sebelum diedit?</p>
+        
+        <x-slot:actions>
+            <button type="button" @click="confirmReset()" class="w-full sm:w-auto px-5 py-2.5 text-sm font-bold text-white bg-slate-700 hover:bg-slate-800 rounded-xl transition-colors shadow-sm flex items-center justify-center gap-2">
+                Ya, Reset RAB
+            </button>
+        </x-slot:actions>
+    </x-modal.confirm>
 </div>

@@ -166,11 +166,11 @@
                             <template x-if="!isSameAsOffice">
                                 <div class="flex flex-col sm:flex-row gap-2 sm:gap-4">
                                     <label class="flex items-center gap-2 cursor-pointer">
-                                        <input type="radio" name="loc_shortcut" @change="applyLocation('KANTOR_UTAMA')" class="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500">
+                                        <input type="radio" name="loc_shortcut" @change="applyLocation('KANTOR_UTAMA')" class="w-4 h-4 text-blue-600 border-slate-300 focus:ring-0 focus:ring-offset-0 focus:outline-none">
                                         <span class="text-xs font-medium text-slate-600">Gunakan lokasi kantor</span>
                                     </label>
                                     <label class="flex items-center gap-2 cursor-pointer">
-                                        <input type="radio" name="loc_shortcut" @change="applyLocation('LOKASI_USAHA')" class="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500">
+                                        <input type="radio" name="loc_shortcut" @change="applyLocation('LOKASI_USAHA')" class="w-4 h-4 text-blue-600 border-slate-300 focus:ring-0 focus:ring-offset-0 focus:outline-none">
                                         <span class="text-xs font-medium text-slate-600">Gunakan lokasi usaha</span>
                                     </label>
                                 </div>

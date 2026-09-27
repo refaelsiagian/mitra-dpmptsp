@@ -24,11 +24,11 @@
                                     <label class="block text-sm font-medium text-gray-700 mb-2">Kewarganegaraan Penanggung Jawab <span class="text-red-500">*</span></label>
                                     <div class="flex gap-4">
                                         <label class="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" name="kewarganegaraan" value="WNI" class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300" {{ old('kewarganegaraan', $rep->citizenship_type ?? 'WNI') == 'WNI' ? 'checked' : '' }}>
+                                            <input type="radio" name="kewarganegaraan" value="WNI" class="w-4 h-4 text-blue-600 focus:ring-0 focus:ring-offset-0 focus:outline-none border-gray-300" {{ old('kewarganegaraan', $rep->citizenship_type ?? 'WNI') == 'WNI' ? 'checked' : '' }}>
                                             <span class="text-sm text-gray-700">WNI (Warga Negara Indonesia)</span>
                                         </label>
                                         <label class="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" name="kewarganegaraan" value="WNA" class="w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300" {{ old('kewarganegaraan', $rep->citizenship_type ?? 'WNI') == 'WNA' ? 'checked' : '' }}>
+                                            <input type="radio" name="kewarganegaraan" value="WNA" class="w-4 h-4 text-blue-600 focus:ring-0 focus:ring-offset-0 focus:outline-none border-gray-300" {{ old('kewarganegaraan', $rep->citizenship_type ?? 'WNI') == 'WNA' ? 'checked' : '' }}>
                                             <span class="text-sm text-gray-700">WNA (Warga Negara Asing)</span>
                                         </label>
                                     </div>
