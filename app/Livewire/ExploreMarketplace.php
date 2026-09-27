@@ -71,11 +71,11 @@ class ExploreMarketplace extends Component
 
         if ($this->search) {
             $vendorsQuery->where(function($q) {
-                $q->where('name', 'like', "%{$this->search}%")
-                  ->orWhere('pelaku_usaha_type', 'like', "%{$this->search}%")
-                  ->orWhere('pelaku_usaha_detail', 'like', "%{$this->search}%")
+                $q->where('name', 'ilike', "%{$this->search}%")
+                  ->orWhere('pelaku_usaha_type', 'ilike', "%{$this->search}%")
+                  ->orWhere('pelaku_usaha_detail', 'ilike', "%{$this->search}%")
                   ->orWhereHas('kblis', function($kbliQ) {
-                      $kbliQ->where('name', 'like', "%{$this->search}%");
+                      $kbliQ->where('name', 'ilike', "%{$this->search}%");
                   });
             });
         }
@@ -108,10 +108,10 @@ class ExploreMarketplace extends Component
 
         if ($this->search) {
             $projectsQuery->where(function($q) {
-                $q->where('title', 'like', "%{$this->search}%")
-                  ->orWhere('description', 'like', "%{$this->search}%")
+                $q->where('title', 'ilike', "%{$this->search}%")
+                  ->orWhere('description', 'ilike', "%{$this->search}%")
                   ->orWhereHas('company', function($cQ) {
-                      $cQ->where('name', 'like', "%{$this->search}%");
+                      $cQ->where('name', 'ilike', "%{$this->search}%");
                   });
             });
         }
