@@ -57,13 +57,13 @@
                     <tr class="bg-blue-50/50 border-b border-slate-100">
                         <td class="px-2 py-3 text-center font-bold text-blue-700 border-r border-slate-200 relative group">
                             <span x-text="catIndex + 1"></span>
-                            <button type="button" @click="removeCategory(catIndex)" class="absolute top-1 right-1 text-red-400 hover:text-red-600 hover:bg-red-50 rounded p-0.5 transition-colors" title="Hapus Kategori">
+                            <button type="button" x-show="categories.length > 1" @click="removeCategory(catIndex)" class="absolute top-1 right-1 text-red-400 hover:text-red-600 hover:bg-red-50 rounded p-0.5 transition-colors" title="Hapus Kategori">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                             </button>
                         </td>
                         <td class="px-2 py-3 border-r border-slate-200" colspan="4">
                             <div class="flex items-center gap-2">
-                                <input type="text" x-model="category.name" placeholder="Kategori (mis: Persiapan)" class="px-3 py-1.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full font-bold text-slate-700 bg-white shadow-sm">
+                                <input type="text" x-model="category.name" required placeholder="Kategori (mis: Persiapan)" class="px-3 py-1.5 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 w-full font-bold text-slate-700 bg-white shadow-sm">
                                 <button type="button" @click="addItem(catIndex)" class="shrink-0 px-2.5 py-1.5 bg-blue-100 text-blue-700 text-xs font-bold rounded-lg hover:bg-blue-200 flex items-center gap-1 transition-colors">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Sub
                                 </button>
@@ -77,22 +77,22 @@
                         <tr class="bg-white border-b border-slate-100 last:border-0 hover:bg-slate-50/50 transition-colors group">
                             <td class="px-2 py-2 text-center text-slate-400 text-xs font-semibold border-r border-slate-100 relative">
                                 <span x-text="(catIndex + 1) + '.' + (itemIndex + 1)"></span>
-                                <button type="button" @click="removeItem(catIndex, itemIndex)" class="absolute top-1 right-1 text-red-400 hover:text-red-600 hover:bg-red-50 rounded p-0.5 transition-colors" title="Hapus Sub Komponen">
+                                <button type="button" x-show="category.items.length > 1" @click="removeItem(catIndex, itemIndex)" class="absolute top-1 right-1 text-red-400 hover:text-red-600 hover:bg-red-50 rounded p-0.5 transition-colors" title="Hapus Sub Komponen">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                                 </button>
                             </td>
                             <td class="px-2 py-2 border-r border-slate-100">
-                                <input type="text" x-model="item.name" placeholder="Nama Sub Komponen" class="w-full px-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500 shadow-sm">
+                                <input type="text" x-model="item.name" required placeholder="Nama Sub Komponen" class="w-full px-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500 shadow-sm">
                             </td>
                             <td class="px-2 py-2 border-r border-slate-100">
-                                <input type="number" x-model.number="item.volume" min="0" step="any" class="no-spinners w-full px-3 py-1.5 text-sm text-right border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500 shadow-sm" placeholder="0" @wheel="$el.blur()">
+                                <input type="number" x-model.number="item.volume" required min="0" step="any" class="no-spinners w-full px-3 py-1.5 text-sm text-right border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500 shadow-sm" placeholder="0" @wheel="$el.blur()">
                             </td>
                             <td class="px-2 py-2 border-r border-slate-100">
-                                <input type="text" x-model="item.unit" placeholder="unit/ls" class="w-full px-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500 shadow-sm">
+                                <input type="text" x-model="item.unit" required placeholder="unit/ls" class="w-full px-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500 shadow-sm">
                             </td>
                             <td class="px-2 py-2 relative border-r border-slate-100">
                                 <span class="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 text-sm">Rp</span>
-                                <input type="number" x-model.number="item.unit_price" min="0" step="any" class="no-spinners w-full pl-8 pr-3 py-1.5 text-sm text-right border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500 shadow-sm" placeholder="0" @wheel="$el.blur()">
+                                <input type="number" x-model.number="item.unit_price" required min="0" step="any" class="no-spinners w-full pl-8 pr-3 py-1.5 text-sm text-right border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500 shadow-sm" placeholder="0" @wheel="$el.blur()">
                             </td>
                             <td class="pr-2 pl-8 py-2 text-right font-bold text-slate-700 bg-slate-50/50 whitespace-nowrap" x-text="formatCurrency(item.volume * item.unit_price)"></td>
                         </tr>

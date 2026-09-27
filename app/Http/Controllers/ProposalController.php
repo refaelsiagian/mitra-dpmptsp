@@ -238,14 +238,18 @@ class ProposalController extends Controller
             }
         }
 
-        // Add system message to the conversation to notify the project owner
-        $conversation = \App\Models\Conversation::where('proposal_id', $proposal->id)->first();
-        if ($conversation) {
-            $conversation->messages()->create([
-                'company_id' => $user->company->id,
-                'body' => "📢 [SISTEM] RAB/Penawaran telah direvisi oleh " . $user->company->name . ". Silakan periksa detail proposal terbaru.",
-            ]);
-        }
+        // Add system message to notify the project owner
+        $message = $proposal->messages()->create([
+            'company_id' => $user->company->id,
+            'body' => "📢 [SISTEM] RAB/Penawaran telah direvisi oleh " . $user->company->name . ". Silakan periksa detail proposal terbaru.",
+            'is_read' => 'false'
+        ]);
+
+        // Broadcast to others so it updates real-time
+        $message->load('sender');
+        broadcast(new \App\Events\MessageSent($message))->toOthers();
+        
+        $proposal->touch();
 
         return redirect()->route('proposals.show', $proposal->id)->with('success', 'RAB berhasil direvisi.');
     }

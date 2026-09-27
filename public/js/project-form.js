@@ -133,6 +133,19 @@ function projectForm(config) {
 document.addEventListener('alpine:init', () => {
     Alpine.data('rabBuilder', (initialData) => ({
         categories: [],
+        initialPayloadStr: '',
+        
+        getPayload() {
+            return this.categories.map(cat => ({
+                name: cat.name,
+                items: cat.items.map(item => ({
+                    name: item.name,
+                    volume: parseFloat(item.volume) || 0,
+                    unit: item.unit,
+                    unit_price: parseFloat(item.unit_price) || 0
+                }))
+            }));
+        },
         
         init() {
             // Handle initial data formatting if provided
@@ -154,6 +167,15 @@ document.addEventListener('alpine:init', () => {
                     { id: this.generateId(), name: '', items: [{ id: this.generateId(), name: '', volume: 0, unit: '', unit_price: 0 }] }
                 ];
             }
+            
+            // Record initial state for change detection
+            this.initialPayloadStr = JSON.stringify(this.getPayload());
+            
+            // Watch for changes deeply (Alpine v3)
+            this.$watch('categories', () => {
+                const currentPayloadStr = JSON.stringify(this.getPayload());
+                this.$dispatch('rab-changed', { hasChanges: currentPayloadStr !== this.initialPayloadStr });
+            }, { deep: true });
         },
         
         generateId() {

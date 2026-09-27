@@ -28,7 +28,7 @@
     @endif
 
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <form action="{{ route('proposals.update-rab', $proposal->id) }}" method="POST" x-data="rabRevisionForm()">
+        <form action="{{ route('proposals.update-rab', $proposal->id) }}" method="POST" x-data="rabRevisionForm()" @rab-changed.window="hasChanges = $event.detail.hasChanges">
             @csrf
             @method('PUT')
             <input type="hidden" name="rab_mode" value="builder">
@@ -67,7 +67,10 @@
             <!-- Footer -->
             <div class="px-6 md:px-8 py-5 bg-slate-50 border-t border-slate-200 flex flex-col-reverse md:flex-row justify-end items-center gap-3">
                 <a wire:navigate href="{{ route('proposals.show', $proposal->id) }}" class="w-full md:w-auto px-6 py-3 bg-white border border-slate-300 text-slate-700 font-bold rounded-xl text-sm hover:bg-slate-50 transition-colors shadow-sm text-center">Batal</a>
-                <button type="submit" class="w-full md:w-auto px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm transition-colors shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2">
+                <button type="submit" 
+                    :disabled="!hasChanges"
+                    :class="!hasChanges ? 'opacity-50 cursor-not-allowed bg-slate-400 hover:bg-slate-400 shadow-none' : 'bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-600/20'"
+                    class="w-full md:w-auto px-8 py-3 text-white font-bold rounded-xl text-sm transition-colors flex items-center justify-center gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
                     Simpan Revisi
                 </button>
@@ -79,6 +82,7 @@
 <script>
 function rabRevisionForm() {
     return {
+        hasChanges: false
     }
 }
 </script>
