@@ -40,6 +40,11 @@ class ProjectPolicy
 
     public function update(User $user, Project $project)
     {
+        // Cannot edit closed projects
+        if ($project->status === 'closed') {
+            return false;
+        }
+
         return $user->company && $user->company->id === $project->company_id;
     }
 
