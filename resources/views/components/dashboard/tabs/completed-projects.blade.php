@@ -96,6 +96,7 @@ new class extends Component {
                                     Lihat Detail Proyek
                                 </a>
 
+                                {{-- 
                                 <!-- Toggle Visibility Form -->
                                 @if($project->is_public)
                                     <div x-data="{ showHideModal: false }">
@@ -136,6 +137,7 @@ new class extends Component {
                                         </button>
                                     </form>
                                 @endif
+                                --}}
                             </div>
                         </div>
                         
