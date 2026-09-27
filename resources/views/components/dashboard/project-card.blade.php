@@ -105,7 +105,7 @@
                 @endif
             </div>
             
-            <div x-data="{ showCloseModal: false, showDeleteModal: false, openDropdown: false }" class="relative flex items-center justify-end md:justify-start shrink-0 w-auto">
+            <div x-data="{ showCloseModal: false, showClosingInfoModal: false, showDeleteModal: false, openDropdown: false }" class="relative flex items-center justify-end md:justify-start shrink-0 w-auto">
                 
                 <!-- Desktop Full Buttons -->
                 <div class="hidden md:flex items-center gap-2">
@@ -120,9 +120,15 @@
                     </form>
 
                     @if($project->status === 'published' && ($project->proposals_count ?? 0) > 0)
-                    <button type="button" @click="showCloseModal = true" class="px-4 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-lg transition-colors whitespace-nowrap text-center">
-                        Tutup Proyek
-                    </button>
+                        @if($project->closing_at)
+                            <button type="button" @click="showClosingInfoModal = true" class="px-4 py-1.5 bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-700 text-xs font-bold rounded-lg transition-colors whitespace-nowrap text-center flex items-center gap-1.5">
+                                Segera Ditutup
+                            </button>
+                        @else
+                            <button type="button" @click="showCloseModal = true" class="px-4 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-lg transition-colors whitespace-nowrap text-center">
+                                Tutup Proyek
+                            </button>
+                        @endif
                     @endif
 
                     @if($project->proposals()->count() === 0)
@@ -131,9 +137,21 @@
                     </button>
                     @endif
                     
-                    <a wire:navigate href="{{ route('projects.edit', $project->id) }}" class="px-4 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-lg transition-colors whitespace-nowrap text-center">
-                        Edit
-                    </a>
+                    @if($project->closing_at)
+                        <div x-data="{ showTooltip: false }" class="relative" @mouseenter="showTooltip = true" @mouseleave="showTooltip = false">
+                            <button type="button" disabled class="px-4 py-1.5 bg-slate-50 border border-slate-200 text-slate-400 text-xs font-bold rounded-lg cursor-not-allowed whitespace-nowrap text-center">
+                                Edit
+                            </button>
+                            <div x-show="showTooltip" x-transition.opacity class="absolute bottom-full right-0 mb-2 w-48 p-2 bg-slate-800 text-white text-[11px] leading-tight font-medium rounded-lg shadow-xl z-50 text-center" style="display: none;">
+                                Proyek segera ditutup, tindakan pengubahan ditangguhkan
+                                <div class="absolute -bottom-1 right-5 w-2 h-2 bg-slate-800 transform rotate-45"></div>
+                            </div>
+                        </div>
+                    @else
+                        <a wire:navigate href="{{ route('projects.edit', $project->id) }}" class="px-4 py-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-lg transition-colors whitespace-nowrap text-center">
+                            Edit
+                        </a>
+                    @endif
                 </div>
 
                 <!-- Mobile Three Dots Menu -->
@@ -154,16 +172,30 @@
                             </button>
                         </form>
 
-                        <a wire:navigate href="{{ route('projects.edit', $project->id) }}" class="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors w-full text-left font-medium">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                            Edit Proyek
-                        </a>
+                        @if($project->closing_at)
+                            <button type="button" disabled class="flex items-center gap-2 px-4 py-2 text-sm text-slate-400 bg-slate-50 cursor-not-allowed w-full text-left font-medium" title="Proyek segera ditutup, tindakan pengubahan ditangguhkan">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-300"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                Edit Proyek
+                            </button>
+                        @else
+                            <a wire:navigate href="{{ route('projects.edit', $project->id) }}" class="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors w-full text-left font-medium">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                Edit Proyek
+                            </a>
+                        @endif
 
                         @if($project->status === 'published' && ($project->proposals_count ?? 0) > 0)
-                        <button type="button" @click="openDropdown = false; showCloseModal = true" class="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors w-full text-left font-medium">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 14v1"/><path d="M15 14v1"/><path d="M9 9v1"/><path d="M15 9v1"/></svg>
-                            Tutup Proyek
-                        </button>
+                            @if($project->closing_at)
+                                <button type="button" @click="openDropdown = false; showClosingInfoModal = true" class="flex items-center gap-2 px-4 py-2 text-sm text-amber-700 bg-amber-50 hover:bg-amber-100 transition-colors w-full text-left font-medium">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-500"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    Segera Ditutup
+                                </button>
+                            @else
+                                <button type="button" @click="openDropdown = false; showCloseModal = true" class="flex items-center gap-2 px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 transition-colors w-full text-left font-medium">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-400"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 14v1"/><path d="M15 14v1"/><path d="M9 9v1"/><path d="M15 9v1"/></svg>
+                                    Tutup Proyek
+                                </button>
+                            @endif
                         @endif
 
                         @if($project->proposals()->count() === 0)
@@ -189,8 +221,17 @@
                     <p class="mb-4 text-left">Apakah Anda yakin ingin menutup proyek <span class="font-bold">"{{ $project->title }}"</span>?</p>
                     
                     <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-left">
-                        <p class="text-amber-800 text-xs font-medium leading-relaxed">
-                            Proyek yang ditutup tidak akan menerima tawaran baru dan akan dipindahkan ke tab <span class="font-bold">Riwayat Proyek Selesai</span>. Tindakan ini menandakan proyek telah selesai atau Anda telah mendapatkan mitra yang sesuai.
+                        <p class="text-amber-800 text-sm font-medium leading-relaxed">
+                            Proyek yang ditutup tidak akan menerima tawaran baru lagi.
+                            @if(!$project->is_expired)
+                                <span class="block mt-2 pt-2 border-t border-amber-200 border-dashed">
+                                    <span class="font-bold">Info Penting:</span> Karena proyek masih dalam masa pendaftaran, penutupan tidak akan terjadi seketika, melainkan dijadwalkan efektif pada <strong>{{ now()->addWeekday()->endOfDay()->translatedFormat('d F Y, 23:59') }}</strong>.
+                                </span>
+                            @else
+                                <span class="block mt-2 pt-2 border-t border-amber-200 border-dashed">
+                                    Tindakan ini akan <strong>menutup proyek secara permanen</strong>.
+                                </span>
+                            @endif
                         </p>
                     </div>
                     
@@ -203,6 +244,28 @@
                                 Ya, Tutup Proyek
                             </button>
                         </form>
+                    </x-slot:actions>
+                </x-modal.confirm>
+                @endif
+
+                @if($project->status === 'published' && $project->closing_at)
+                <x-modal.confirm 
+                    showProperty="showClosingInfoModal" 
+                    title="Proyek Segera Ditutup"
+                    iconBgClass="bg-amber-100"
+                    iconTextClass="text-amber-600"
+                    hideCancelBtn="true">
+                    <x-slot:icon>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-600"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </x-slot:icon>
+                    
+                    <p class="mb-2 text-left">Proyek telah dijadwalkan ditutup secara otomatis pada <strong>{{ \Carbon\Carbon::parse($project->closing_at)->translatedFormat('d F Y, H:i') }}</strong>.</p>
+                    <p class="text-left text-sm text-slate-500 mb-4">Selama masa tunggu penutupan, Anda tidak bisa mengedit rincian proyek lagi. UMKM masih memiliki kesempatan untuk menyelesaikan pengiriman proposal mereka sebelum batas waktu di atas.</p>
+                    
+                    <x-slot:actions>
+                        <button type="button" @click="showClosingInfoModal = false" class="w-full px-5 py-2.5 text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors shadow-sm">
+                            Saya Mengerti
+                        </button>
                     </x-slot:actions>
                 </x-modal.confirm>
                 @endif

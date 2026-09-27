@@ -249,8 +249,17 @@ class ProjectController extends Controller
     public function close(\App\Models\Project $project)
     {
         $this->authorize('update', $project);
-        $project->update(['status' => 'closed']);
-        return back()->with('success', 'Proyek berhasil ditutup dan dipindahkan ke Riwayat Anda.');
+        if ($project->is_expired) {
+            $project->update([
+                'status' => 'closed',
+                'closing_at' => now(),
+            ]);
+            return back()->with('success', 'Proyek berhasil ditutup dan dipindahkan ke Riwayat Anda.');
+        } else {
+            $closingAt = now()->addWeekday()->endOfDay();
+            $project->update(['closing_at' => $closingAt]);
+            return back()->with('success', 'Proyek dijadwalkan untuk ditutup pada ' . $closingAt->translatedFormat('d F Y, H:i') . '.');
+        }
     }
 
     public function toggleVisibility(\App\Models\Project $project)

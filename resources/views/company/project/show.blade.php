@@ -44,6 +44,21 @@
             </div>
             @endif
 
+            <!-- Scheduled Closing Banner -->
+            @if($project->status === 'published' && $project->closing_at)
+            <div class="bg-amber-50 border border-amber-200 p-4 md:p-5 rounded-2xl shadow-sm flex flex-col items-start gap-2 mb-2">
+                <div class="flex items-center gap-3 text-amber-800">
+                    <div class="bg-white p-2 rounded-full shrink-0 shadow-sm border border-amber-200">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-amber-600"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg leading-tight">Proyek akan segera ditutup!</h4>
+                        <p class="text-sm opacity-90 mt-0.5">Pemilik proyek telah menjadwalkan penutupan proyek ini pada <strong>{{ $project->closing_at->translatedFormat('d F Y, H:i') }}</strong>. Segera kirimkan proposal Anda sebelum waktu habis.</p>
+                    </div>
+                </div>
+            </div>
+            @endif
+
             <!-- Invitation Banner -->
             @if(isset($invitation) && $invitation->status === 'pending')
             <div class="bg-blue-50 border border-blue-200 p-5 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">

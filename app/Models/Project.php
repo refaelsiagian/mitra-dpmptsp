@@ -33,6 +33,7 @@ class Project extends Model
         'attachments',
         'is_public',
         'is_pinned',
+        'closing_at',
     ];
 
     protected $casts = [
@@ -46,6 +47,7 @@ class Project extends Model
         'attachments' => 'array',
         'is_public' => 'boolean',
         'is_pinned' => 'boolean',
+        'closing_at' => 'datetime',
     ];
 
     public function company()
