@@ -28,7 +28,7 @@ function projectForm(config) {
 
         errors: {},
         showPublishModal: false,
-        isConfirmedPublish: false,
+        isConfirmedPublish: config.isConfirmedPublish || false,
 
         validate(e) {
             this.errors = {};

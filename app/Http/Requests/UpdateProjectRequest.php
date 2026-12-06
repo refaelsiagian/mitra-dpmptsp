@@ -33,13 +33,13 @@ class UpdateProjectRequest extends FormRequest
                 'date',
                 function ($attribute, $value, $fail) {
                     $project = $this->route('project');
-                    $newDate = \Carbon\Carbon::parse($value)->startOfDay();
-                    $oldDate = $project->offer_end_date ? \Carbon\Carbon::parse($project->offer_end_date)->startOfDay() : null;
-                    $today = \Carbon\Carbon::now()->startOfDay();
+                    $newDate = \Carbon\Carbon::parse($value, 'Asia/Jakarta')->startOfDay();
+                    $oldDate = $project->offer_end_date ? \Carbon\Carbon::parse($project->offer_end_date, 'Asia/Jakarta')->startOfDay() : null;
+                    $today = \Carbon\Carbon::now('Asia/Jakarta')->startOfDay();
                     
                     if (!$oldDate || $newDate->notEqualTo($oldDate)) {
-                        if ($newDate->isBefore($today)) {
-                            $fail('Batas penawaran yang baru tidak boleh diatur ke masa lalu.');
+                        if ($newDate->lte($today)) {
+                            $fail('Batas penawaran yang baru minimal harus besok (H+1 dari hari diterbitkan/diedit).');
                         }
                     }
                 }

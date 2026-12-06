@@ -27,7 +27,11 @@ class StoreProjectRequest extends FormRequest
             'district_id' => 'required|string|max:255',
             'village_id' => 'required|string|max:255',
             'address' => 'required|string',
-            'offer_end_date' => 'nullable|date|after_or_equal:today',
+            'offer_end_date' => [
+                'nullable',
+                'date',
+                'after:' . \Carbon\Carbon::now('Asia/Jakarta')->startOfDay()->toDateString()
+            ],
             'project_start_date' => 'nullable|date|after:offer_end_date',
             'project_end_date' => 'nullable|date|after:project_start_date',
             'metrics' => 'nullable|array',
@@ -44,7 +48,7 @@ class StoreProjectRequest extends FormRequest
             'district_id.required' => 'Kecamatan wajib diisi.',
             'village_id.required' => 'Desa/Kelurahan wajib diisi.',
             'address.required' => 'Alamat lengkap wajib diisi.',
-            'offer_end_date.after_or_equal' => 'Batas penawaran tidak boleh lebih awal dari tanggal proyek diterbitkan (hari ini).',
+            'offer_end_date.after' => 'Batas penawaran minimal harus besok (H+1 dari hari diterbitkan/diedit).',
             'project_start_date.after' => 'Mulai pelaksanaan tidak boleh lebih awal dari batas penawaran.',
             'project_end_date.after' => 'Selesai pelaksanaan tidak boleh lebih awal dari mulai pelaksanaan.',
         ];
